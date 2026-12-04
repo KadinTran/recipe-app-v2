@@ -1,5 +1,5 @@
 "use client";
-//client component: uses useState + fetch in the browser (needed in Next.js)
+//updated to work with react, so we can add styling
 import { useState } from "react";
 import styled from 'styled-components';
 
@@ -9,6 +9,7 @@ import styled from 'styled-components';
 
 const SEARCH_URL = "https://www.themealdb.com/api/json/v1/1/search.php?s=";
 
+//make button prettier
 const StyledButton = styled.button`
     background-color: green;
     color: white;
