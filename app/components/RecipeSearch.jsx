@@ -6,6 +6,7 @@ import styled from 'styled-components';
 
 //recipe search!!
 //type in a dish and TheMealDB sends back dishes
+//aidan bulovic
 
 const SEARCH_URL = "https://www.themealdb.com/api/json/v1/1/search.php?s=";
 
@@ -16,6 +17,15 @@ const StyledButton = styled.button`
     padding: 10px 16px;
     border: none;
     border-radius: 4px`;
+
+//make input prettier
+const StyledInput = styled.input`
+    padding: 10px 14px;
+    color: black`;
+
+const StyledH2 = styled.h2`
+    font-family: "Arial, Sans-Serif;"`;
+
 
 export default function RecipeSearch() {
     const [text, setText] = useState("");
@@ -54,7 +64,7 @@ export default function RecipeSearch() {
         <div>
             <h1>Recipe Search</h1>
             <form onSubmit={runSearch}>
-                <input
+                <StyledInput
                     type="text"
                     value={text}
                     placeholder="ex: chicken"
@@ -68,7 +78,7 @@ export default function RecipeSearch() {
             <ul>
                 {meals.map((meal) => (
                     <li key={meal.idMeal}>
-                        <h2>{meal.strMeal}</h2>
+                        <StyledH2>{meal.strMeal}</StyledH2>
                         <img src={meal.strMealThumb} alt={meal.strMeal} width="150" />
                         <p>{meal.strCategory}, {meal.strArea}</p>
                     </li>
