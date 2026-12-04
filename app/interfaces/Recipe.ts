@@ -2,6 +2,6 @@ export type Recipe = {
     id: string;
     name: string;
     ingredients: string[];
-    directors: string[];
+    directions: string[];
     time: number;
-}
+} // Creating Recipe object - Ash
