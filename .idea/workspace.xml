@@ -6,8 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="aa21c3e7-56d3-4efb-9065-fab3df2d94a5" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/RecipeSearch.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/RecipeSearch.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/layout.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/page.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -28,6 +26,65 @@
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.813600966994267" />
+      <entry key="MS500" value="2.65197228564685" />
+      <entry key="S2" value="2.905622140532545" />
+      <entry key="S5" value="2.961644894483751" />
+      <entry key="S10" value="2.986165375085431" />
+      <entry key="S30" value="3.1696881374061503" />
+      <entry key="S60" value="3.4173041935271486" />
+      <entry key="M2" value="3.675301071746776" />
+      <entry key="M5" value="4.260118731130534" />
+      <entry key="M10" value="6.870415309764636" />
+      <entry key="M15" value="10.734281630907478" />
+      <entry key="M30" value="20.7219498117775" />
+      <entry key="H1" value="30.928676818899532" />
+      <entry key="H2" value="38.35932417017532" />
+      <entry key="H4" value="42.86434050597508" />
+      <entry key="D1" value="47.09647059782067" />
+      <entry key="W1" value="47.86970596722952" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.7761583118797282" />
+      <entry key="MS500" value="2.6381449800897276" />
+      <entry key="S2" value="2.9016554897722466" />
+      <entry key="S5" value="2.9600081305124246" />
+      <entry key="S10" value="2.9849084260825363" />
+      <entry key="S30" value="3.1646306979865186" />
+      <entry key="S60" value="3.411428863155724" />
+      <entry key="M2" value="3.670757505916754" />
+      <entry key="M5" value="4.257440130943627" />
+      <entry key="M10" value="6.867618836055761" />
+      <entry key="M15" value="10.731141377481528" />
+      <entry key="M30" value="20.718926167354876" />
+      <entry key="H1" value="30.926500032026954" />
+      <entry key="H2" value="38.358009204806734" />
+      <entry key="H4" value="42.86361677267836" />
+      <entry key="D1" value="47.09633984075517" />
+      <entry key="W1" value="47.86968702639606" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0,
@@ -59,7 +116,7 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "npm.Next.js: server-side.executor": "Run",
-    "ts.external.directory.path": "/Users/aidanbulovic/WebstormProjects/recipe-app-v2/node_modules/typescript/lib"
+    "ts.external.directory.path": "/Users/lilyshi/Desktop/CS303/finalProject/recipe-app-v2/node_modules/typescript/lib"
   }
 }]]></component>
   <component name="RecentsManager">
