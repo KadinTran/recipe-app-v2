@@ -65,6 +65,7 @@ const StyledMessage = styled.p`
 export default function RecipeSearch() {
     const [text, setText] = useState("");
     const [meals, setMeals] = useState([]);
+    const [saved, setSaved] = useState([]);
     const [message, setMessage] = useState("");
 
     async function runSearch(event) {
@@ -82,10 +83,14 @@ export default function RecipeSearch() {
             const res = await fetch(SEARCH_URL + encodeURIComponent(text));
             const data = await res.json();
 
+            const savedRes = await fetch("/api/recipes?name=" + encodeURIComponent(text));
+            const savedData = savedRes.ok ? await savedRes.json() : [];
+            setSaved(savedData);
+
             //null when theres no recipes
             if (data.meals === null) {
                 setMeals([]);
-                setMessage("no recipes");
+                setMessage(savedData.length === 0 ? "no recipes" : "");
             } else {
                 setMeals(data.meals);
                 setMessage("");
@@ -112,6 +117,18 @@ export default function RecipeSearch() {
 
             {message !== "" && <StyledMessage>{message}</StyledMessage>}
 
+            {saved.length > 0 && <StyledH2>Saved Recipes</StyledH2>}
+            <StyledList>
+                {saved.map((recipe) => (
+                    <StyledItem key={recipe._id}>
+                        <StyledH2>{recipe.name}</StyledH2>
+                        <p>by {recipe.user}</p>
+                        <p>{recipe.ingredients.join(", ")}</p>
+                    </StyledItem>
+                ))}
+            </StyledList>
+
+            {saved.length > 0 && meals.length > 0 && <StyledH2>More Recipes</StyledH2>}
             <StyledList>
                 {meals.map((meal) => (
                     <StyledItem key={meal.idMeal}>

@@ -2,7 +2,7 @@
 // adapted from my mp-5
 import { NextResponse } from 'next/server';
 import type { Recipes } from '@/types';
-import {addRecipe, getByUser} from "@/app/lib/mongodb";
+import {addRecipe, getByUser, searchByName} from "@/app/lib/mongodb";
 
 export async function POST(request: Request) {
     try {
@@ -51,6 +51,12 @@ export async function POST(request: Request) {
 export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const user = searchParams.get('user');
+    const name = searchParams.get('name');
+
+    if (name) {
+        const recipes = await searchByName(name);
+        return NextResponse.json(recipes);
+    }
 
     if (!user) {
         return NextResponse.json(

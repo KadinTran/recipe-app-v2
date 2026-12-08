@@ -33,6 +33,13 @@ export async function getByUser(user: string) {
     const collection = db.collection<Recipes>(RECIPES);
     return collection.find({user : user}).toArray()
 }
+
+export async function searchByName(name: string) {
+    if (!db){db = await connect();}
+    const collection = db.collection<Recipes>(RECIPES);
+    const safe = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return collection.find({name : {$regex: safe, $options: "i"}}).toArray()
+}
 // Adds the recipe and returns the id of the recipe mongoDB generates for it
 export async function addRecipe(recipe: Omit<Recipes, '_id'>) {
     if (!db) {db = await connect();}
