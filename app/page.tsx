@@ -1,6 +1,7 @@
+import RecipeSearch from "./components/RecipeSearch";
 
-export default async function Home(){
-  return(
-      <></>
-  )
+//home page: renders the recipe search!
+//maybe add more pages?
+export default function Home() {
+  return <RecipeSearch />;
 }

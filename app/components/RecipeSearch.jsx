@@ -3,10 +3,9 @@
 import { useState } from "react";
 import styled from 'styled-components';
 
-
 //recipe search!!
 //type in a dish and TheMealDB sends back dishes
-//aidan bulovic
+//aidan bulovic made this page
 
 const SEARCH_URL = "https://www.themealdb.com/api/json/v1/1/search.php?s=";
 
@@ -24,7 +23,43 @@ const StyledInput = styled.input`
     color: black`;
 
 const StyledH2 = styled.h2`
-    font-family: "Arial, Sans-Serif;"`;
+    font-family: Arial, sans-serif;`;
+
+const StyledPage = styled.div`
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    font-family: Arial, sans-serif`;
+
+const StyledH1 = styled.h1`
+    color: green;
+    margin-bottom: 16px`;
+
+const StyledForm = styled.form`
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px`;
+
+const StyledList = styled.ul`
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px`;
+
+const StyledItem = styled.li`
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    background-color: #fafafa`;
+
+const StyledImg = styled.img`
+    width: 100%;
+    border-radius: 6px`;
+
+const StyledMessage = styled.p`
+    color: gray;
+    font-style: italic`;
 
 
 export default function RecipeSearch() {
@@ -57,13 +92,15 @@ export default function RecipeSearch() {
             }
         } catch (e) {
             console.log("error: " + e);
+            //so it doesnt get stuck on loading
+            setMessage("something went wrong, try again");
         }
     }
 
     return(
-        <div>
-            <h1>Recipe Search</h1>
-            <form onSubmit={runSearch}>
+        <StyledPage>
+            <StyledH1>Recipe Search</StyledH1>
+            <StyledForm onSubmit={runSearch}>
                 <StyledInput
                     type="text"
                     value={text}
@@ -71,19 +108,19 @@ export default function RecipeSearch() {
                     onChange={(event) => setText(event.target.value)}
                 />
                 <StyledButton type="submit">Search</StyledButton>
-            </form>
+            </StyledForm>
 
-            {message !== "" && <p>{message}</p>}
+            {message !== "" && <StyledMessage>{message}</StyledMessage>}
 
-            <ul>
+            <StyledList>
                 {meals.map((meal) => (
-                    <li key={meal.idMeal}>
+                    <StyledItem key={meal.idMeal}>
                         <StyledH2>{meal.strMeal}</StyledH2>
-                        <img src={meal.strMealThumb} alt={meal.strMeal} width="150" />
+                        <StyledImg src={meal.strMealThumb} alt={meal.strMeal} />
                         <p>{meal.strCategory}, {meal.strArea}</p>
-                    </li>
+                    </StyledItem>
                 ))}
-            </ul>
-        </div>
+            </StyledList>
+        </StyledPage>
     );
 }
