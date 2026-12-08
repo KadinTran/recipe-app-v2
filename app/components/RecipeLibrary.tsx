@@ -30,7 +30,9 @@ const StyledCard = styled.div`
     padding: 15px;
     margin: 15px 0;
     border: 1px solid antiquewhite;
-    border-radius: 5px;
+    border-radius: 15px;
+    text-align: left;
+    background-color: floralwhite;
 `;
 
 const StyledPage = styled.div`
