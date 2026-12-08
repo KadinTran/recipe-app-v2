@@ -34,9 +34,12 @@ export async function getByUser(user: string) {
     return collection.find({user : user}).toArray()
 }
 
+//finds recipes with the search text in the name, ignores caps
+//added by aidan bulovic for recipe search
 export async function searchByName(name: string) {
     if (!db){db = await connect();}
     const collection = db.collection<Recipes>(RECIPES);
+    //escapes symbols so they get searched as normal text
     const safe = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return collection.find({name : {$regex: safe, $options: "i"}}).toArray()
 }

@@ -53,6 +53,8 @@ export async function GET(request: Request) {
     const user = searchParams.get('user');
     const name = searchParams.get('name');
 
+    //if theres a name search by name instead of user
+    //added by aidan bulovic
     if (name) {
         const recipes = await searchByName(name);
         return NextResponse.json(recipes);

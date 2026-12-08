@@ -4,7 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="aa21c3e7-56d3-4efb-9065-fab3df2d94a5" name="Changes" comment="finished adding styled components+added route capability w nextjs">
+    <list default="true" id="aa21c3e7-56d3-4efb-9065-fab3df2d94a5" name="Changes" comment="added database to search">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/api/recipes/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/recipes/route.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/components/RecipeSearch.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/RecipeSearch.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/lib/mongodb.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/lib/mongodb.ts" afterDir="false" />
@@ -24,6 +25,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;aidanbulovic&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/KadinTran/recipe-app-v2.git&quot;,
+    &quot;accountId&quot;: &quot;0d3378ad-9600-409f-8773-f0f77fd5349d&quot;
+  }
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
@@ -100,14 +113,17 @@
   &quot;keyToString&quot;: {
     &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
     &quot;js.debugger.nextJs.config.created.client&quot;: &quot;true&quot;,
     &quot;js.debugger.nextJs.config.created.server&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/Users/kadin/Desktop/WebstormProjects/recipe-app&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
@@ -117,6 +133,7 @@
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;npm.Next.js: server-side.executor&quot;: &quot;Run&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
     &quot;ts.external.directory.path&quot;: &quot;/Users/aidanbulovic/WebstormProjects/recipe-app-v2/node_modules/typescript/lib&quot;
   }
 }</component>
@@ -143,7 +160,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.10968.77" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.10315.144" />
       </set>
     </attachedChunks>
   </component>
@@ -155,6 +172,9 @@
       <option name="presentableId" value="Default" />
       <updated>1796405748151</updated>
       <workItem from="1796405749515" duration="1274000" />
+      <workItem from="1796704138628" duration="1259000" />
+      <workItem from="1796760056519" duration="4000" />
+      <workItem from="1796760061341" duration="2000" />
     </task>
     <task id="LOCAL-00001" summary="finished adding styled components+added route capability w nextjs">
       <option name="closed" value="true" />
@@ -164,7 +184,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796697490069</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="added database to search">
+      <option name="closed" value="true" />
+      <created>1796704271599</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796704271599</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -172,6 +200,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="finished adding styled components+added route capability w nextjs" />
-    <option name="LAST_COMMIT_MESSAGE" value="finished adding styled components+added route capability w nextjs" />
+    <MESSAGE value="added database to search" />
+    <option name="LAST_COMMIT_MESSAGE" value="added database to search" />
   </component>
 </project>
