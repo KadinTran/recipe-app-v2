@@ -2,14 +2,9 @@
 
 import { useState } from "react";
 import styled from "styled-components";
-import type {Recipes} from "@/types";
+import type { Recipes } from "@/types";
 
-type Recipe = Omit<Recipes, "_id"> & { _id: string; };
-
-const StyledContainer = styled.div`
-    width: 80%;
-    margin: 30px auto;
-`;
+type Recipe = Omit<Recipes, "_id"> & { _id: string };
 
 const StyledInput = styled.input`
     padding: 10px;
@@ -18,16 +13,17 @@ const StyledInput = styled.input`
 `;
 
 const StyledButton = styled.button`
-    padding: 10px 20px;
-    margin: 5px;
-    background: green;
+    background-color: green;
     color: white;
+    padding: 10px 16px;
     border: none;
+    border-radius: 4px;
 `;
 
 const StyledText = styled.textarea`
     padding: 10px;
     margin: 8px 0;
+    width: 100%;
 `;
 
 const StyledCard = styled.div`
@@ -37,54 +33,94 @@ const StyledCard = styled.div`
     border-radius: 5px;
 `;
 
-export default function RecipeLibrary() {
+const StyledPage = styled.div`
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+`;
 
-    const [user, setUser] = useState("");
+const StyledH1 = styled.h1`
+    color: green;
+    margin-bottom: 16px
+`;
+
+export default function RecipeLibrary() {
+    const [user, setUser] = useState(""); // username functionality to save recipes per user
     const [recipes, setRecipes] = useState<Recipe[]>([]);
 
-    // for recipe obj fields
+    // For recipe object fields
     const [name, setName] = useState("");
     const [ingredients, setIngredients] = useState("");
     const [instructions, setInstructions] = useState("");
 
     const [error, setError] = useState("");
+    const [message, setMessage] = useState("");
 
     // for read operation
     async function loadRecipes() {
+        setError("");
+        setMessage("");
+
+        const username = user.trim(); // trimming to remove extra whitespace
+
+        if (!username) { // add username for operation
+            setError("Please enter a username first.");
+            setRecipes([]);
+            return;
+        }
+
         try {
             const response = await fetch(
-                "/api/recipes?user=" + encodeURIComponent(user)
+                "/api/recipes?user=" + encodeURIComponent(username)
             );
 
             const data = await response.json();
 
             if (!response.ok) {
-                setError(data.error);
+                setError(data.error || "Could not load recipes."); // err message for loading recipe
                 return;
             }
 
-            setRecipes(data);
-            setError("");
+            setRecipes(data); // fill in data for recipe library
+
+            if (data.length === 0) { // message for user
+                setMessage("No recipes found for this username. Feel free to make your own!");
+            } else {
+                setMessage("Recipes loaded successfully!");
+            }
 
         } catch {
-            setError("Could not load recipes.");
+            setError("Error found, could not load recipes");
         }
     }
 
-    // CREATE
-    async function handleSubmit(e: { preventDefault: () => void }) {
-        e.preventDefault();
+    // for create operation
+    async function handleSubmit() {
         setError("");
+        setMessage("");
 
-        try {
+        const username = user.trim();
+
+        if (!username) {
+            setError("Please enter a username before creating a recipe.");
+            return;
+        }
+
+        if (!name.trim() || !ingredients.trim() || !instructions.trim()) {
+            setError("Please complete all recipe fields.");
+            return;
+        }
+
+        try { // making recipe object
             const recipe = {
-                user: user,
+                user: username,
                 name: name,
                 ingredients: ingredients.split("\n"),
                 instructions: instructions.split("\n")
             };
 
-            const response = await fetch("/api/recipes", {
+            const response = await fetch("/api/recipes", { // html response for post method
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -95,44 +131,66 @@ export default function RecipeLibrary() {
             const data = await response.json();
 
             if (!response.ok) {
-                setError(data.error);
+                setError(data.error || "Could not create recipe.");
                 return;
             }
 
-            // Add new recipe to beginning of recipe list
-            setRecipes([{
-                ...recipe,
-                _id: data._id
-            }, ...recipes]);
+            setRecipes([
+                {
+                    _id: data._id,
+                    user: recipe.user,
+                    name: recipe.name,
+                    ingredients: recipe.ingredients,
+                    instructions: recipe.instructions
+                }
+            ].concat(recipes)); // adding recipe to existing list
 
             setName("");
             setIngredients("");
             setInstructions("");
 
+            setMessage("Recipe has been created successfully!");
+
         } catch {
-            setError("Could not create recipe.");
+            setError("Error, could not create recipe");
         }
     }
 
     return (
-        <StyledContainer>
-            <h1>Recipe Library</h1>
+        <StyledPage>
+            <StyledH1>Recipe Library</StyledH1>
 
-            {/* Load Recipes */}
+            {/* Enter Username for user*/}
             <StyledInput
-                placeholder="Username"
+                placeholder="Enter a username"
                 value={user}
-                onChange={(e) => setUser(e.target.value)}
+                onChange={(e) => {
+                    setUser(e.target.value);
+                    setRecipes([]);
+                    setError("");
+                    setMessage("");
+                }}
             />
 
-            <StyledButton onClick={loadRecipes}>
-                Load Recipes
+            {/* Load Recipes */}
+            <StyledButton type="button" onClick={loadRecipes}>
+                Load your recipes!
             </StyledButton>
 
-            {/* Create Recipe */}
+            {/* Display err messages (Inspire From: Stack Overflow and TheOdinProject) */}
+            {error && <p style={{ color: "red" }}>{error}</p>}
+            {message && <p>{message}</p>}
+
+            {/* Create recipe  component */}
             <h2>Create Recipe</h2>
 
-            <form onSubmit={handleSubmit}>
+            {/*used a form to create recipe*/}
+            <form
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    void handleSubmit();
+                }}
+            >
                 <StyledInput
                     placeholder="Recipe Name"
                     value={name}
@@ -141,14 +199,14 @@ export default function RecipeLibrary() {
                 />
 
                 <StyledText
-                    placeholder="Ingredients (one per line)"
+                    placeholder="Ingredients (One per line, please!)"
                     value={ingredients}
                     onChange={(e) => setIngredients(e.target.value)}
                     required
                 />
 
                 <StyledText
-                    placeholder="Instructions (one per line)"
+                    placeholder="Instructions (Also one per line, please!)"
                     value={instructions}
                     onChange={(e) => setInstructions(e.target.value)}
                     required
@@ -159,12 +217,13 @@ export default function RecipeLibrary() {
                 </StyledButton>
             </form>
 
-             {/*To display Recipes */}
-            <h2>Recipe Library</h2>
+            {/* Display the Recipes */}
+            <h2>My Recipes</h2>
 
             {recipes.map((recipe) => (
                 <StyledCard key={recipe._id}>
                     <h3>{recipe.name}</h3>
+
                     <h4>Ingredients</h4>
                     <ul>
                         {recipe.ingredients.map((item, i) => (
@@ -180,6 +239,6 @@ export default function RecipeLibrary() {
                     </ol>
                 </StyledCard>
             ))}
-        </StyledContainer>
+        </StyledPage>
     );
 }
