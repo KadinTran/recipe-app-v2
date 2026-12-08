@@ -62,7 +62,7 @@ export default function Home() {
     return (
         <StyledHomeContainer>
             <StyledHomeHeader>
-                <h1>My Recipe App</h1>
+                <h1>Recipe App</h1>
                 <p>Search for recipes and manage your own personal recipe library</p>
                 <StyledNavigation>
                     <a href="#search">Recipe Search</a>
