@@ -8,8 +8,10 @@ type Recipe = Omit<Recipes, "_id"> & { _id: string };
 
 const StyledInput = styled.input`
     padding: 10px;
-    margin: 8px 0;
+    margin: 8px;
     width: 100%;
+    max-width: 500px;
+    
 `;
 
 const StyledButton = styled.button`
@@ -24,6 +26,7 @@ const StyledText = styled.textarea`
     padding: 10px;
     margin: 8px 0;
     width: 100%;
+    font-family: Arial, sans-serif;
 `;
 
 const StyledCard = styled.div`
@@ -32,7 +35,7 @@ const StyledCard = styled.div`
     border: 1px solid antiquewhite;
     border-radius: 15px;
     text-align: left;
-    background-color: floralwhite;
+    background-color: white;
 `;
 
 const StyledPage = styled.div`
@@ -224,7 +227,7 @@ export default function RecipeLibrary() {
 
             {recipes.map((recipe) => (
                 <StyledCard key={recipe._id}>
-                    <h3>{recipe.name}</h3>
+                    <h2>{recipe.name}</h2>
 
                     <h4>Ingredients</h4>
                     <ul>
