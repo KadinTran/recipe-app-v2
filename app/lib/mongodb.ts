@@ -51,3 +51,22 @@ export async function addRecipe(recipe: Omit<Recipes, '_id'>) {
     return result.insertedId.toString();
 }
 
+export async function updateRecipe(id: string, recipe: Partial<Recipes>) {
+    if (!db) {db = await connect();}
+    if (!ObjectId.isValid(id)) {return null;}
+    const collection = db.collection<Recipes>(RECIPES);
+    const result = await collection.updateOne(
+        {_id: new ObjectId(id)}, //keep the same ID
+        {$set: recipe} // $set makes sure only provided fields are updated
+    );
+    return result;
+}
+export async function deleteRecipe(id: string) {
+    if (!db) {db = await connect();}
+    if (!ObjectId.isValid(id)) {return null;}
+    const collection = db.collection<Recipes>(RECIPES);
+    const result = await collection.deleteOne(
+        {_id: new ObjectId(id)}
+    );
+    return result;
+}

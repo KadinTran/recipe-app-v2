@@ -2,7 +2,7 @@
 // adapted from my mp-5
 import { NextResponse } from 'next/server';
 import type { Recipes } from '@/types';
-import {addRecipe, getByUser, searchByName} from "@/app/lib/mongodb";
+import {addRecipe, deleteRecipe, getByUser, searchByName, updateRecipe} from "@/app/lib/mongodb";
 
 export async function POST(request: Request) {
     try {
@@ -60,7 +60,7 @@ export async function GET(request: Request) {
         return NextResponse.json(recipes);
     }
 
-    if (!user) {
+    else if (!user) {
         return NextResponse.json(
             { error: 'User required' },
             { status: 400 }
@@ -75,3 +75,123 @@ export async function GET(request: Request) {
 //const response = await fetch('/api/recipes?user= USERNAME_HERE');
 //
 // const recipes = await response.json();
+
+export async function PUT(request: Request) {
+    try {
+        const body = await request.json();
+        const { _id, ...recipe } = body;
+
+        if (!_id) {
+            return NextResponse.json(
+                { error: 'Recipe ID required' },
+                { status: 400 }
+            );
+        }
+
+        if ( //allows for PUT to happen if not all fields are updated
+            (recipe.name !== undefined && !recipe.name) ||
+            (recipe.user !== undefined && !recipe.user) ||
+            (recipe.ingredients !== undefined && !Array.isArray(recipe.ingredients)) ||
+            (recipe.instructions !== undefined && !Array.isArray(recipe.instructions))
+        ) {
+            return NextResponse.json(
+                { error: 'Invalid recipe data' },
+                { status: 400 }
+            );
+        }
+
+        const result = await updateRecipe(_id, recipe);
+
+        if (!result) {
+            return NextResponse.json(
+                { error: 'Invalid recipe ID' },
+                { status: 400 }
+            );
+        }
+
+        if (result.matchedCount === 0) {
+            return NextResponse.json(
+                { error: 'Recipe not found' },
+                { status: 404 }
+            );
+        }
+
+        return NextResponse.json(
+            { message: 'Recipe updated successfully' },
+            { status: 200 }
+        );
+
+    } catch (error) {
+        console.error(error);
+
+        return NextResponse.json(
+            { error: 'Failed to update recipe' },
+            { status: 500 }
+        );
+    }
+}
+
+// EXAMPLE of a PUT (to replace a recipe with newer fields) call in front end (client side)
+//const response = await fetch('/api/recipes', {
+//     method: 'PUT',
+//     headers: {
+//         'Content-Type': 'application/json'
+//     },
+//     body: JSON.stringify({
+//         _id: recipe._id, //id is required
+            // this part below can be as many or as little of the fields that you want to update
+//         instructions: new_recipe.instructions
+//     })
+// });
+//
+// const data = await response.json();
+
+export async function DELETE(request: Request) {
+    try {
+        const { searchParams } = new URL(request.url);
+        const id = searchParams.get('id');
+
+        if (!id) {
+            return NextResponse.json(
+                { error: 'Recipe ID required' },
+                { status: 400 }
+            );
+        }
+
+        const result = await deleteRecipe(id);
+
+        if (!result) {
+            return NextResponse.json(
+                { error: 'Invalid recipe ID' },
+                { status: 400 }
+            );
+        }
+
+        if (result.deletedCount === 0) {
+            return NextResponse.json(
+                { error: 'Recipe not found' },
+                { status: 404 }
+            );
+        }
+
+        return NextResponse.json(
+            { message: 'Recipe deleted successfully' },
+            { status: 200 }
+        );
+
+    } catch (error) {
+        console.error(error);
+
+        return NextResponse.json(
+            { error: 'Failed to delete recipe' },
+            { status: 500 }
+        );
+    }
+}
+
+// EXAMPLE of a DELETE (by the id) call in front end (client side)
+// const response = await fetch(`/api/recipes?id=${recipe._id}`, {
+//     method: 'DELETE'
+// });
+//
+// const data = await response.json();
