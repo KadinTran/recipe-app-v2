@@ -138,7 +138,7 @@ export async function PUT(request: Request) {
 //         'Content-Type': 'application/json'
 //     },
 //     body: JSON.stringify({
-//         _id: recipe._id, //id is required
+//         _id: OLD_recipe._id, //id is required
             // this part below can be as many or as little of the fields that you want to update
 //         instructions: new_recipe.instructions
 //     })
