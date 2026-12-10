@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="aa21c3e7-56d3-4efb-9065-fab3df2d94a5" name="Changes" comment="added inline comments per the instructions">
-      <change beforePath="$PROJECT_DIR$/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/page.tsx" afterDir="false" />
+    <list default="true" id="aa21c3e7-56d3-4efb-9065-fab3df2d94a5" name="Changes" comment="renamed title 'recipe app'">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/RecipeLibrary.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/RecipeLibrary.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,23 +41,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0540282902419915" />
-      <entry key="MS500" value="2.289390397270113" />
-      <entry key="S2" value="6.37742142036118" />
-      <entry key="S5" value="10.78197137838453" />
-      <entry key="S10" value="13.675533283980439" />
-      <entry key="S30" value="16.500730155561552" />
-      <entry key="S60" value="17.53254653988888" />
-      <entry key="M2" value="18.213920835629853" />
-      <entry key="M5" value="19.06334745800138" />
-      <entry key="M10" value="21.74873519097076" />
-      <entry key="M15" value="25.630390987591333" />
-      <entry key="M30" value="35.64059586944753" />
-      <entry key="H1" value="45.8729688911062" />
-      <entry key="H2" value="53.3259972217797" />
-      <entry key="H4" value="57.84601767283389" />
-      <entry key="D1" value="62.093156954440886" />
-      <entry key="W1" value="62.86922580718613" />
+      <entry key="MS100" value="1.0000000000088345" />
+      <entry key="MS500" value="1.006763242576395" />
+      <entry key="S2" value="1.5262856417613855" />
+      <entry key="S5" value="2.5457387085350076" />
+      <entry key="S10" value="3.588140416477976" />
+      <entry key="S30" value="7.24835734150958" />
+      <entry key="S60" value="10.975995764440038" />
+      <entry key="M2" value="16.32588563443832" />
+      <entry key="M5" value="24.557973799736097" />
+      <entry key="M10" value="31.011550332131346" />
+      <entry key="M15" value="36.17411869220747" />
+      <entry key="M30" value="47.758747786519486" />
+      <entry key="H1" value="59.34831149963422" />
+      <entry key="H2" value="67.85018724464095" />
+      <entry key="H4" value="73.04312591603615" />
+      <entry key="D1" value="77.94913468566058" />
+      <entry key="W1" value="78.84838431305924" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -78,23 +79,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0255381258562433" />
-      <entry key="MS500" value="2.2777423773721632" />
-      <entry key="S2" value="6.366674544323093" />
-      <entry key="S5" value="10.771866425477041" />
-      <entry key="S10" value="13.667973143056813" />
-      <entry key="S30" value="16.49354470102763" />
-      <entry key="S60" value="17.525591927174712" />
-      <entry key="M2" value="18.208758412303357" />
-      <entry key="M5" value="19.060382981102002" />
-      <entry key="M10" value="21.74579577606767" />
-      <entry key="M15" value="25.627157225838555" />
-      <entry key="M30" value="35.637525013923295" />
-      <entry key="H1" value="45.87076722508082" />
-      <entry key="H2" value="53.324669175761365" />
-      <entry key="H4" value="57.84528717990779" />
-      <entry key="D1" value="62.09302503415491" />
-      <entry key="W1" value="62.869206699192446" />
+      <entry key="MS100" value="0.7320428479796962" />
+      <entry key="MS500" value="0.9459484189198412" />
+      <entry key="S2" value="1.5035690610796537" />
+      <entry key="S5" value="2.5289721391917435" />
+      <entry key="S10" value="3.574318967884657" />
+      <entry key="S30" value="7.239628914645691" />
+      <entry key="S60" value="10.970173696382243" />
+      <entry key="M2" value="16.32167370087987" />
+      <entry key="M5" value="24.555027664683823" />
+      <entry key="M10" value="31.00870405327062" />
+      <entry key="M15" value="36.171027315598515" />
+      <entry key="M30" value="47.75574579328575" />
+      <entry key="H1" value="59.34610242611072" />
+      <entry key="H2" value="67.84883298728947" />
+      <entry key="H4" value="73.04237443548092" />
+      <entry key="D1" value="77.94899793460648" />
+      <entry key="W1" value="78.84836447884537" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -172,7 +173,8 @@
       <workItem from="1796704138628" duration="1259000" />
       <workItem from="1796760056519" duration="4000" />
       <workItem from="1796760061341" duration="2000" />
-      <workItem from="1796760064428" duration="305000" />
+      <workItem from="1796760064428" duration="1018000" />
+      <workItem from="1796865912792" duration="162000" />
     </task>
     <task id="LOCAL-00001" summary="finished adding styled components+added route capability w nextjs">
       <option name="closed" value="true" />
@@ -198,7 +200,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796760353645</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="renamed title 'recipe app'">
+      <option name="closed" value="true" />
+      <created>1796760394877</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796760394877</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -208,6 +218,8 @@
     <MESSAGE value="finished adding styled components+added route capability w nextjs" />
     <MESSAGE value="added database to search" />
     <MESSAGE value="added inline comments per the instructions" />
-    <option name="LAST_COMMIT_MESSAGE" value="added inline comments per the instructions" />
+    <MESSAGE value="renamed it 'recipe app'" />
+    <MESSAGE value="renamed title 'recipe app'" />
+    <option name="LAST_COMMIT_MESSAGE" value="renamed title 'recipe app'" />
   </component>
 </project>

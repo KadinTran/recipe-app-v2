@@ -38,6 +38,16 @@ const StyledCard = styled.div`
     background-color: white;
 `;
 
+// red button for delete and cancel
+const StyledDeleteButton = styled.button`
+    background-color: firebrick;
+    color: white;
+    padding: 10px 16px;
+    margin-left: 8px;
+    border: none;
+    border-radius: 4px;
+`;
+
 const StyledPage = styled.div`
     max-width: 900px;
     margin: 0 auto;
@@ -58,6 +68,7 @@ export default function RecipeLibrary() {
     const [name, setName] = useState("");
     const [ingredients, setIngredients] = useState("");
     const [instructions, setInstructions] = useState("");
+    const [editingId, setEditingId] = useState(""); // id of recipe being edited, empty when creating
 
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
@@ -117,6 +128,11 @@ export default function RecipeLibrary() {
             return;
         }
 
+        if (editingId) { // save changes instead of making a new recipe
+            await saveEdit(username);
+            return;
+        }
+
         try { // making recipe object
             const recipe = {
                 user: username,
@@ -161,6 +177,94 @@ export default function RecipeLibrary() {
         }
     }
 
+    // fills the form with the recipe to edit
+    function startEdit(recipe: Recipe) {
+        setEditingId(recipe._id);
+        setName(recipe.name);
+        setIngredients(recipe.ingredients.join("\n"));
+        setInstructions(recipe.instructions.join("\n"));
+        setError("");
+        setMessage("");
+    }
+
+    // clears the form and goes back to create
+    function cancelEdit() {
+        setEditingId("");
+        setName("");
+        setIngredients("");
+        setInstructions("");
+    }
+
+    // for update operation
+    async function saveEdit(username: string) {
+        try {
+            const updated = {
+                name: name,
+                ingredients: ingredients.split("\n"),
+                instructions: instructions.split("\n")
+            };
+
+            const response = await fetch("/api/recipes", { // html response for put method
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ _id: editingId, ...updated })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(data.error || "could not update recipe.");
+                return;
+            }
+
+            setRecipes(recipes.map((recipe) => // swap old recipe with updated one
+                recipe._id === editingId ? { ...recipe, ...updated, user: username } : recipe
+            ));
+
+            cancelEdit();
+            setMessage("recipe has been updated successfully!");
+
+        } catch {
+            setError("error, could not update recipe");
+        }
+    }
+
+    // for delete operation
+    async function deleteRecipe(recipe: Recipe) {
+        setError("");
+        setMessage("");
+
+        if (!window.confirm("delete " + recipe.name + "?")) { // ask before deleting
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/recipes?id=" + encodeURIComponent(recipe._id), {
+                method: "DELETE"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(data.error || "could not delete recipe.");
+                return;
+            }
+
+            setRecipes(recipes.filter((r) => r._id !== recipe._id)); // remove recipe from list
+
+            if (editingId === recipe._id) { // stop editing if that recipe got deleted
+                cancelEdit();
+            }
+
+            setMessage("recipe has been deleted successfully!");
+
+        } catch {
+            setError("could not delete recipe");
+        }
+    }
+
     return (
         <StyledPage>
             <StyledH1>Recipe Library</StyledH1>
@@ -187,7 +291,7 @@ export default function RecipeLibrary() {
             {message && <p>{message}</p>}
 
             {/* Create recipe  component */}
-            <h2>Create Recipe</h2>
+            <h2>{editingId ? "Edit Recipe" : "Create Recipe"}</h2>
 
             {/*used a form to create recipe*/}
             <form
@@ -218,8 +322,15 @@ export default function RecipeLibrary() {
                 />
 
                 <StyledButton type="submit">
-                    Create Recipe
+                    {editingId ? "Save Changes" : "Create Recipe"}
                 </StyledButton>
+
+                {/* Cancel only shows when editing */}
+                {editingId && (
+                    <StyledDeleteButton type="button" onClick={cancelEdit}>
+                        Cancel
+                    </StyledDeleteButton>
+                )}
             </form>
 
             {/* Display the Recipes */}
@@ -242,6 +353,14 @@ export default function RecipeLibrary() {
                             <li key={i}>{item}</li>
                         ))}
                     </ol>
+
+                    {/* Edit and delete buttons for each recipe */}
+                    <StyledButton type="button" onClick={() => startEdit(recipe)}>
+                        Edit
+                    </StyledButton>
+                    <StyledDeleteButton type="button" onClick={() => void deleteRecipe(recipe)}>
+                        Delete
+                    </StyledDeleteButton>
                 </StyledCard>
             ))}
         </StyledPage>
